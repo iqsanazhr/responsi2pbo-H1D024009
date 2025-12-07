@@ -1,0 +1,30 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+Apa yang dimaksud dengan constructor overloading dalam pemrograman berorientasi objek?
+Bagaimana cara Java membedakan constructor yang memiliki nama sama namun parameter berbeda?
+Apa perbedaan antara mengakses variabel secara langsung (misalnya: objek.variabel = nilai) dengan menggunakan method setter?
+Jelaskan konsep encapsulation dan bagaimana method dapat membantu melindungi data dalam sebuah class!
+Mengapa constructor tidak memiliki return type, bahkan tidak menggunakan kata kunci void?
+
+Jawaban
+
+1.  **Constructor Overloading:**
+    *   Konsep di mana sebuah kelas memiliki lebih dari satu constructor dengan nama yang sama persis (sesuai nama kelas), tetapi dengan parameter list (jumlah atau tipe parameter) yang berbeda. Ini memungkinkan pembuatan objek dengan berbagai cara inisialisasi.
+
+2.  **Cara Java Membedakan:**
+    *   Java membedakannya berdasarkan **signature method**, yaitu kombinasi dari nama method dan **daftar parameter** (jumlah, tipe, dan urutan parameter).
+    *   Misal: `BarangMusik(String, String)` berbeda dengan `BarangMusik(String, String, double)`.
+
+3.  **Akses Langsung vs. Setter:**
+    *   **Akses Langsung (`objek.variabel = nilai`):** Mengubah nilai variabel state secara langsung tanpa kontrol. Jika variabel `public`, nilai apa pun bisa dimasukkan.
+    *   **Setter (`objek.setVariabel(nilai)`):** Mengubah nilai melalui method. Ini memungkinkan kita menambahkan logika validasi sebelum nilai benar-benar disimpan (contoh: memastikan harga tidak negatif).
+
+4.  **Encapsulation (Enkapsulasi):**
+    *   Konsep menyembunyikan detail implementasi internal (seringkali variabel state dibuat `private`) dan hanya menyediakan akses melalui method publik (`getter` dan `setter`).
+    *   Method melindungi data dengan mencegah akses langsung yang tidak sah atau tidak valid, menjaga konsistensi state objek.
+
+5.  **Constructor Tanpa Return Type:**
+    *   Karena constructor bukan untuk menghitung sesuatu dan mengembalikan nilai.
+    *   Constructor secara spesifik bertugas untuk **menginisialisasi objek** (mengalokasikan memori dan menyiapkan state awal).
+    *   Secara implisit, constructor mengembalikan *instance* dari kelas itu sendiri ke memori yang dialokasikan, jadi tidak perlu deklarasi return type eksplisit.

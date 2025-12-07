@@ -1,0 +1,30 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+1. Apa fungsi keyword 'extends' dalam deklarasi class Java?
+2. Jelaskan perbedaan antara Method Overloading (yang ada di latihan sebelumnya) dengan Method Overriding (yang ada di latihan ini)!
+3. Apa kegunaan keyword 'super' di dalam constructor subclass (Manajer)?
+4. Jika variabel di class Karyawan diubah access modifier-nya menjadi 'private', apa yang akan terjadi pada class Manajer? Bagaimana solusinya?
+5. Mengapa kita perlu menggunakan Inheritance? Apa keuntungan utamanya dibandingkan membuat dua class yang terpisah sama sekali (misal class Karyawan dan class Manajer dibuat terpisah tanpa hubungan)?
+
+Jawaban:
+
+1.  **Fungsi 'extends':**
+    *   Keyword ini digunakan untuk mendeklarasikan bahwa sebuah class mewarisi (inherit) sifat dan perilaku (variabel dan method) dari class lain (superclass). Ini menciptakan hubungan "is-a" (Manajer adalah Karyawan).
+
+2.  **Perbedaan Overloading vs Overriding:**
+    *   **Method Overloading (Pertemuan 2):** Nama method sama, tetapi daftar parameter berbeda (jumlah/tipe). Terjadi dalam satu class yang sama. Tujuannya untuk menambah cara inisialisasi atau aksi yang mirip tapi datanya beda.
+    *   **Method Overriding (Pertemuan 3):** Nama method, parameter, dan return type sama persis. Terjadi antara Superclass dan Subclass. Tujuannya untuk mengubah atau menspesifikkan perilaku method yang diwarisi dari parent.
+
+3.  **Fungsi 'super' di Constructor:**
+    *   Digunakan untuk memanggil constructor dari superclass (Karyawan).
+    *   Hal ini penting untuk memastikan state dasar (nama, gajiPokok) diinisialisasi dengan benar oleh logika yang sudah ada di parent sebelum subclass menambahkan inisialisasi tambahannya sendiri.
+
+4.  **Jika variabel 'private':**
+    *   Class `Manajer` tidak akan bisa mengakses variabel `nama` dan `gajiPokok` secara langsung (akan error `has private access`).
+    *   **Solusi:** Gunakan method **getter** (misal `getNama()`, `getGajiPokok()`) di parent class `Karyawan` yang bersifat public atau protected, sehingga subclass tetap bisa membaca nilainya.
+
+5.  **Pentingnya Inheritance:**
+    *   **Reusability (Gunakan Kembali):** Kode yang umum (nama, gaji) cukup ditulis sekali di parent. Tidak perlu menduplikasi kode yang sama di setiap class baru.
+    *   **Maintainability (Perawatan):** Jika ada perubahan logika hitung gaji dasar, cukup ubah di `Karyawan`, dan semua subclass (`Manajer`, `Staf`, dll) otomatis terupdate.
+    *   **Polimorfisme:** Memungkinkan kita memperlakukan objek `Manajer` sebagai `Karyawan`, yang sangat berguna dalam koleksi data atau parameter method.

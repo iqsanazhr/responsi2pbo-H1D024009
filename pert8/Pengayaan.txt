@@ -1,0 +1,32 @@
+[PERTANYAAN REFLEKSI]
+
+1. Apa itu "Multiple Interface Implementation" dan bagaimana cara kerjanya di Java?
+2. Bisakah sebuah class memiliki method dengan nama yang sama dari dua interface yang berbeda? Jelaskan!
+3. Apa perbedaan antara interface dengan abstract class dalam hal pewarisan (inheritance)?
+4. Mengapa kita perlu menggunakan default method pada interface? Apa keuntungannya?
+5. Dalam studi kasus di atas, mengapa "ProgrammerMagang" harus mengimplementasikan kedua interface ("KaryawanKontrak" dan "AksesSistem")?
+
+[JAWABAN]
+1. **Multiple Interface Implementation**:
+   - Adalah kemampuan sebuah class di Java untuk mengimplementasikan lebih dari satu interface secara bersamaan.
+   - Caranya dengan menggunakan keyword `implements` diikuti oleh nama-nama interface yang dipisahkan dengan koma (misal: `implements A, B`). Class tersebut kemudian wajib mengimplementasikan semua method abstrak dari semua interface yang didaftarkan.
+
+2. **Method Sama dari 2 Interface**:
+   - **Bisa**, asalkan signature-nya (nama dan parameter) sama persis dan return type-nya kompatibel.
+   - Jika kedua interface memiliki method abstrak yang sama, class implementor cukup mengimplementasikannya sekali saja.
+   - Namun, jika kedua interface memiliki **default method** yang sama, maka akan terjadi konflik (Diamond Problem untuk behavior). Class implementor **wajib** meng-override method tersebut untuk menyelesaikan ambiguitas, dan bisa memilih salah satu implementation parent menggunakan `InterfaceName.super.methodName()`.
+
+3. **Perbedaan Interface vs Abstract Class (Pewarisan)**:
+   - Class hanya bisa **extends** satu Abstract Class (Single Inheritance).
+   - Class bisa **implements** banyak Interface (Multiple Implementation).
+   - Abstract class mendefinisikan hubungan "is-a" (hirarki ketat), sedangkan Interface mendefinisikan kemampuan "can-do" (kontrak perilaku).
+
+4. **Default Method**:
+   - Diperkenalkan di Java 8 untuk memungkinkan penambahan method baru ke interface tanpa merusak class-class lama yang sudah mengimplementasikan interface tersebut (Backward Compatibility).
+   - Keuntungan: Bisa memberikan implementasi standar opsional, sehingga class implementor tidak wajib meng-override jika tidak perlu kustomisasi.
+
+5. **ProgrammerMagang Implements Keduanya**:
+   - Karena Programmer Magang memiliki dua peran atau karakteristik sekaligus:
+     1. Sebagai **pekerja** yang punya kontrak kerja, gaji, dan cuti (dari `KaryawanKontrak`).
+     2. Sebagai **pengguna sistem** yang butuh akses login/logout ke sistem perusahaan (dari `AksesSistem`).
+   - Ini menunjukkan fleksibilitas interface dalam memodelkan objek yang kompleks dengan berbagai kemampuan yang tidak harus berasal dari satu garis keturunan hirarki.

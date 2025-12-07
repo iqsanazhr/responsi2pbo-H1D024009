@@ -1,0 +1,26 @@
+[PERTANYAAN PENGAYAAN]
+
+1. Mengapa constructor di class Member wajib memanggil constructor Customer menggunakan super(...)?
+2. Apa tujuan memanggil super.tampilkanInfo() saat melakukan overriding method di subclass?
+3. Berikan contoh kondisi di mana pemanggilan super.method() sangat penting dalam pewarisan.
+4. Bagaimana keyword super membantu membedakan atribut yang memiliki nama sama antara parent dan child?
+5. Mengapa pendekatan inheritance lebih efisien dibanding menyalin ulang seluruh atribut dan method ke dalam class Member?
+
+[JAWABAN]
+
+1.  **Wajib Memanggil Super di Constructor:**
+    *   Karena class `Member` adalah turunan dari class `Customer`, ia mewarisi state (variabel) dari `Customer` yang perlu diinisialisasi terlebih dahulu. Karena `Customer` tidak memiliki default constructor (hanya ada constructor berparameter), maka `Member` wajib secara eksplisit memanggil constructor parent tersebut menggunakan `super(...)` untuk memastikan objek parent diinisialisasi dengan benar sebelum objek child.
+
+2.  **Tujuan Memanggil super.tampilkanInfo():**
+    *   Untuk menggunakan kembali logika yang sudah ada di parent class. Daripada menulis ulang kode untuk menampilkan nama, ID, dan total belanja di `Member`, kita cukup memanggil method milik parent yang sudah melakukan hal tersebut, dan kemudian hanya menambahkan kode untuk menampilkan informasi tambahan milik `Member` (poin dan level).
+
+3.  **Contoh Pentingnya super.method():**
+    *   Contohnya dalam method `tampilkanInfo()` di atas. Tanpa `super.tampilkanInfo()`, kita harus mengakses dan mengeprint variabel `nama`, `id`, dll satu per satu lagi di class `Member`. Jika logika tampilan dasar berubah di parent, kita harus mengubahnya juga di `Member`. Dengan `super`, perubahan di parent otomatis terefleksi. Contoh lain: validasi data di method `simpan()`, subclass bisa memanggil validasi umum parent dulu sebelum validasi khususnya.
+
+4.  **Membedakan Atribut Nama Sama:**
+    *   Meskipun jarang disarankan (variable hiding/shadowing), jika child punya variabel dengan nama sama dengan parent, kita bisa mengakses variabel milik parent menggunakan `super.namaVariabel` dan variabel milik child menggunakan `this.namaVariabel` atau langsung `namaVariabel`.
+
+5.  **Efisiensi Inheritance:**
+    *   **Mengurangi Duplikasi Code (DRY):** Tidak perlu menulis ulang kode yang sama (nama, id, belanja) di `Member`.
+    *   **Kemudahan Maintenance:** Jika ada bug atau perubahan pada logika dasar `Customer`, perbaikan cukup dilakukan di satu tempat (`Customer`) dan akan otomatis berlaku untuk `Member`.
+    *   **Struktur Logis:** Mencerminkan hubungan dunia nyata (is-a relationship) yang membuat struktur program lebih mudah dipahami.

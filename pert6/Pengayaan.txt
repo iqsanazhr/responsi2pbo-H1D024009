@@ -1,0 +1,27 @@
+[PERTANYAAN REFLEKSI]
+
+1. Apa perbedaan utama antara Abstract Class dan Class biasa?
+2. Mengapa method abstrak tidak boleh memiliki tubuh (body) di dalam class induk?
+3. Apa perbedaan antara Abstract Class dan Interface?
+4. Mengapa kita tidak bisa membuat objek langsung dari Abstract Class (misal: new KendaraanGalaksi())?
+5. Apa keuntungan menggunakan Abstract Class "KendaraanGalaksi" dibanding membuat class PesawatTempur dan KapalEksplorasi secara terpisah tanpa hubungan parent?
+
+[JAWABAN]
+1. **Abstract Class vs Class Biasa**:
+   - Class biasa (concrete class) dapat diinstansiasi menjadi objek, sedangkan abstract class tidak bisa.
+   - Abstract class dapat memiliki method abstrak (tanpa implementasi) yang wajib di-override subclass, class biasa semua methodnya harus memiliki implementasi.
+
+2. **Method Abstrak Tanpa Body**:
+   - Karena method abstrak hanya berfungsi sebagai "kontrak" atau definisi apa yang harus dilakukan, sedangkan "bagaimana" cara melakukannya diserahkan sepenuhnya kepada subclass yang lebih spesifik. Class induk abstrak seringkali tidak tahu cara mengimplementasikannya secara detail (misal: "bergerak" bagi ikan beda dengan burung).
+
+3. **Abstract Class vs Interface**:
+   - **Abstract Class:** Bisa memiliki variabel instan (state), constructor, dan method dengan implementasi (concrete methods) selain method abstrak. Mendukung pewarisan tunggal (single inheritance).
+   - **Interface:** Hanya berisi deklarasi method (public abstract secara implisit) dan konstanta (public static final). Sejak Java 8 ada default method, tapi secara umum interface murni untuk kontrak perilaku. Mendukung implementasi banyak (multiple implementation).
+
+4. **Tidak Bisa Instansiasi Abstract Class**:
+   - Karena abstract class dianggap "belum lengkap" atau "konsep abstrak" semata. Jika diizinkan membuat objek `new KendaraanGalaksi()`, dan kita memanggil method `aktifkanMesin()`, program akan bingung karena method tersebut tidak punya kode (body) untuk dijalankan di class abstrak tersebut.
+
+5. **Keuntungan Abstract Class**:
+   - **Polimorfisme:** Kita bisa mengelola `PesawatTempur` dan `KapalEksplorasi` sebagai tipe yang sama (`KendaraanGalaksi`), memudahkan manajemen koleksi atau parameter fungsi.
+   - **Standardisasi:** Memastikan semua kendaraan punya fitur dasar yang sama (`tampilStatus`, nama, energi).
+   - **Mengurangi Redundansi:** Kode umum seperti getter/setter dan logika penyimpanan energi cukup ditulis satu kali di class induk.

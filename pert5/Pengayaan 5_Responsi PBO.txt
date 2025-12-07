@@ -1,0 +1,22 @@
+﻿SOAL PENGAYAAN (Refleksi Polimorfisme)
+Jawablah pertanyaan berikut:
+
+1. Apa yang dimaksud dengan polimorfisme dalam OOP? Jelaskan bagaimana metode override bekerja.
+   Jawab: Polimorfisme (banyak bentuk) adalah kemampuan objek untuk diperlakukan sebagai bentuk umum (superclass) tetapi tetap menjalankan perilaku spesifiknya sendiri (subclass). Override bekerja ketika subclass mendefinisikan ulang method yang ada di superclass dengan nama dan parameter yang sama persis. Saat method tersebut dipanggil dari referensi superclass, Java akan menjalankan versi method yang ada pada objek asli (subclass) tersebut, bukan versi superclass.
+
+2. Mengapa array bertipe DefaultMesin dapat menyimpan objek MesinMotor dan MesinTraktor?
+   Jawab: Karena `MesinMotor` dan `MesinTraktor` adalah turunan (extending) dari `DefaultMesin`. Dalam Java, variabel referensi superclass (`DefaultMesin`) dapat menunjuk ke objek subclass apa pun (`MesinMotor`, `MesinTraktor`). Ini disebut Upcasting.
+
+3. Apa perbedaan override dan overload?
+   Jawab:
+   - Override: Mengganti implementasi method superclass di subclass. Nama, parameter, returntype harus sama. Terjadi pada pewarisan (inheritance).
+   - Overload: Membuat method baru dengan nama sama tapi parameter berbeda (beda jumlah/tipe). Terjadi dalam satu class yang sama.
+
+4. Apa keuntungan menggunakan polimorfisme dalam sistem inventaris seperti contoh di atas?
+   Jawab:
+   - Fleksibilitas: Kita bisa memproses semua jenis mesin (Motor, Traktor, dll) dalam satu loop tunggal menggunakan array tipe `DefaultMesin`.
+   - Scalability: Mudah menambahkan jenis mesin baru di masa depan tanpa harus mengubah banyak kode pada logika utama (analisisMesin). Cukup buat class baru extends `DefaultMesin`.
+   - Kode lebih bersih: Menghindari banyak percabangan `if-else` untuk mengecek tipe objek satu per satu untuk operasi standar.
+
+5. Bagaimana cara kerja dynamic dispatch pada Java saat memanggil method override?
+   Jawab: Dynamic Dispatch (Run-time Polymorphism) adalah mekanisme di mana Java menentukan method mana yang harus dieksekusi saat runtime, bukan saat compile time. Saat method virtual (method biasa di Java) dipanggil pada referensi objek, JVM melihat "tipe objek sebenarnya" di memori (heap), bukan "tipe referensi"-nya. Jika objek aslinya adalah `MesinMotor`, maka method `tampilInfo()` milik `MesinMotor` yang dipanggil, meskipun referensinya bertipe `DefaultMesin`.

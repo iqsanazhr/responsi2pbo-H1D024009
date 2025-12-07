@@ -1,0 +1,25 @@
+[PERTANYAAN REFLEKSI]
+
+1. Apa itu interface dalam PBO dan mengapa kita membutuhkannya?
+2. Apa perbedaan utama antara Abstract Class (modul sebelumnya) dan Interface?
+3. Bisakah sebuah class mengimplementasikan lebih dari satu interface? Jelaskan!
+4. Apa yang terjadi jika class yang mengimplementasikan interface tidak mendefinisikan ulang (override) semua abstract method yang ada di interface tersebut?
+
+[JAWABAN]
+1. **Interface**:
+   - Interface adalah "kontrak" murni yang hanya berisi deklarasi method tanpa implementasi (kecuali default/static method di Java 8+). 
+   - Kita membutuhkannya untuk mendefinisikan standar perilaku yang harus dimiliki oleh berbagai class yang mungkin tidak memiliki hubungan pewarisan satu sama lain (misal: class `Mobil` dan class `Radio` sama-sama bisa implements `Turnable`). Ini memisahkan definisi "apa yang bisa dilakukan" dari "bagaimana cara melakukannya".
+
+2. **Abstract Class vs Interface**:
+   - **Pewarisan:** Class hanya bisa extends satu Abstract Class (single inheritance), tapi bisa implements banyak Interface (multiple implementation).
+   - **State:** Abstract class bisa punya variabel instance (state), sedangkan interface hanya bisa punya konstanta (public static final).
+   - **Constructor:** Abstract class punya constructor, interface tidak.
+   - **Tujuan:** Abstract class untuk "template" class turunan yang berhubungan erat (is-a), Interface untuk "kontrak fitur" (can-do) yang bisa diterapkan di mana saja.
+
+3. **Multiple Interface**:
+   - **Bisa.** Sebuah class di Java dapat mengimplementasikan banyak interface sekaligus.
+   - Contoh: `public class Smartphone implements Phone, Camera, MusicPlayer { ... }`.
+   - Hal ini memungkinkan Java meniru fitur multiple inheritance (dalam hal perilaku) tanpa masalah kerumitan "Diamond Problem" yang biasa terjadi pada state.
+
+4. **Jika Tidak Override Semua Method**:
+   - Class tersebut **harus** dideklarasikan sebagai **abstract class**. Jika tidak dijadikan abstract, maka akan terjadi **compile-time error**, karena class biasa (concrete class) tidak boleh memiliki method abstrak yang belum diimplementasikan.
